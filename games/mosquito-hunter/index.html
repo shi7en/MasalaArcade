@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#090b14">
+  <meta name="description" content="Play Mosquito Hunter on MasalaArcade! Swat funny cartoon mosquitoes in an Indian bedroom at night, build combos, and enjoy Hinglish comedy reactions.">
+  <meta property="og:title" content="Mosquito Hunter – Funny Indian Arcade Game | MasalaArcade">
+  <meta property="og:description" content="Tap and swat cheeky mosquitoes before they escape! Free mobile-first Indian comedy arcade game on MasalaArcade.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/images/thumbnail.svg">
+  <title>Mosquito Hunter – Funny Indian Arcade Game | MasalaArcade</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hud" aria-label="Game status and controls">
+      <div class="hud-left">
+        <a class="home-link" href="../../index.html" aria-label="Back to MasalaArcade Home">
+          <span aria-hidden="true">←</span>
+          <span class="brand-mini">MASALA<b>ARCADE</b></span>
+        </a>
+      </div>
+
+      <div class="hud-stats">
+        <div class="stat-pill" title="Score">
+          <span class="stat-label">SCORE</span>
+          <strong id="hudScore">0</strong>
+        </div>
+        <div class="stat-pill combo-pill" id="comboPill" title="Combo Multiplier">
+          <span class="stat-label">COMBO</span>
+          <strong id="hudCombo">x1</strong>
+        </div>
+        <div class="stat-pill lives-pill" title="Remaining Lives">
+          <span class="stat-label">LIVES</span>
+          <strong id="hudLives" aria-label="5 lives remaining">❤️❤️❤️❤️❤️</strong>
+        </div>
+      </div>
+
+      <div class="hud-actions">
+        <button type="button" class="icon-btn" id="btnMute" aria-label="Toggle sound" title="Sound On/Off">🔊</button>
+        <button type="button" class="icon-btn" id="btnPause" aria-label="Pause game" title="Pause" disabled>⏸️</button>
+      </div>
+    </header>
+
+    <main class="stage-wrap">
+      <canvas id="gameCanvas" aria-label="Mosquito Hunter Game Arena"></canvas>
+
+      <!-- Comedy Reaction Bubble -->
+      <div class="reaction-bubble" id="reactionBubble" role="status" aria-live="polite" hidden>
+        <span class="reaction-tag">💬</span>
+        <span class="reaction-text" id="reactionText"></span>
+      </div>
+
+      <!-- Milestone Banner -->
+      <div class="milestone-banner" id="milestoneBanner" hidden></div>
+
+      <!-- Start Screen Overlay -->
+      <section class="overlay show" id="startOverlay" aria-labelledby="startTitle">
+        <div class="modal-card">
+          <div class="badge-pill">🇮🇳 INDIAN COMEDY ARCADE</div>
+          <h1 id="startTitle" class="game-title">MOSQUITO <span>HUNTER</span></h1>
+          <p class="subtitle">Raat ho gayi hai aur machharon ki party shuru! Tap mosquitoes before they escape your bedroom.</p>
+
+          <div class="best-strip">
+            <div>
+              <span>BEST SCORE</span>
+              <strong id="startBest">0</strong>
+            </div>
+            <div>
+              <span>MODE</span>
+              <strong>Endless Reflex</strong>
+            </div>
+          </div>
+
+          <div class="legend-grid" aria-label="Mosquito types">
+            <div class="legend-item">
+              <span class="dot normal">🦟</span>
+              <div><b>Desi</b><small>+10 pts</small></div>
+            </div>
+            <div class="legend-item">
+              <span class="dot fast">⚡</span>
+              <div><b>Speedy</b><small>+25 pts</small></div>
+            </div>
+            <div class="legend-item">
+              <span class="dot bonus">👑</span>
+              <div><b>Golden</b><small>+50 &amp; ❤️?</small></div>
+            </div>
+            <div class="legend-item">
+              <span class="dot rare">🕶️</span>
+              <div><b>VIP Boss</b><small>2 Taps · +100</small></div>
+            </div>
+          </div>
+
+          <div class="sound-row">
+            <button type="button" class="btn alt small" id="startMuteBtn">🔊 Sound: ON</button>
+            <label class="vol-wrap">
+              <span>Vol</span>
+              <input type="range" id="startVol" min="0" max="100" value="85" aria-label="Volume">
+            </label>
+          </div>
+
+          <button type="button" class="btn primary big-play" id="btnPlay">▶ PLAY NOW</button>
+          <a class="text-link" href="../../index.html">← Back to MasalaArcade</a>
+        </div>
+      </section>
+
+      <!-- Pause Overlay -->
+      <section class="overlay" id="pauseOverlay" aria-labelledby="pauseTitle" hidden>
+        <div class="modal-card compact">
+          <div class="badge-pill">⏸️ PAUSED</div>
+          <h2 id="pauseTitle">Chai Break?</h2>
+          <p class="subtitle">Machhar wait kar rahe hain! Ready to jump back in?</p>
+
+          <div class="sound-row">
+            <button type="button" class="btn alt small" id="pauseMuteBtn">🔊 Sound: ON</button>
+            <label class="vol-wrap">
+              <span>Vol</span>
+              <input type="range" id="pauseVol" min="0" max="100" value="85" aria-label="Volume">
+            </label>
+          </div>
+
+          <div class="btn-stack">
+            <button type="button" class="btn primary" id="btnResume">▶ Resume Game</button>
+            <button type="button" class="btn alt" id="btnPauseRestart">↻ Restart</button>
+            <a class="btn ghost" href="../../index.html">🏠 Back to MasalaArcade</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Game Over Overlay -->
+      <section class="overlay" id="gameOverOverlay" aria-labelledby="overTitle" hidden>
+        <div class="modal-card">
+          <div class="badge-pill" id="overBadge">😴 GOOD NIGHT!</div>
+          <h2 id="overTitle">Game Over</h2>
+          <p class="subtitle" id="overQuote">Machharon ne party rakh li!</p>
+
+          <div class="results-grid">
+            <div class="res-box highlight">
+              <span>FINAL SCORE</span>
+              <strong id="finalScore">0</strong>
+            </div>
+            <div class="res-box">
+              <span>BEST SCORE</span>
+              <strong id="finalBest">0</strong>
+            </div>
+            <div class="res-box">
+              <span>HIGHEST COMBO</span>
+              <strong id="finalCombo">x1</strong>
+            </div>
+            <div class="res-box">
+              <span>SWATTED</span>
+              <strong id="finalKills">0</strong>
+            </div>
+          </div>
+
+          <div class="btn-stack">
+            <button type="button" class="btn primary" id="btnPlayAgain">↻ Play Again</button>
+            <a class="btn alt" href="../../index.html">🏠 Home (MasalaArcade)</a>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="audio-manager.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

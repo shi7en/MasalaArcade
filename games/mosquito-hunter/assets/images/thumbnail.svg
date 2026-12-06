@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 280" width="480" height="280">
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#171b3a"/>
+      <stop offset="100%" stop-color="#282452"/>
+    </linearGradient>
+    <radialGradient id="lampGlow" cx="0.22" cy="0.72" r="0.45">
+      <stop offset="0%" stop-color="#ffd166" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#ffd166" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="nightSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#090f28"/>
+      <stop offset="100%" stop-color="#162956"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Bedroom Wall -->
+  <rect width="480" height="280" fill="url(#wall)"/>
+  <rect width="480" height="280" fill="url(#lampGlow)"/>
+
+  <!-- Window -->
+  <rect x="295" y="28" width="135" height="120" rx="10" fill="url(#nightSky)" stroke="#5b4d7d" stroke-width="5"/>
+  <circle cx="395" cy="60" r="14" fill="#ffe58f"/>
+  <circle cx="401" cy="56" r="12" fill="#0d1738"/>
+  <circle cx="325" cy="55" r="2" fill="#fff"/>
+  <circle cx="355" cy="45" r="1.5" fill="#fff"/>
+  <circle cx="342" cy="85" r="2" fill="#ffe58f"/>
+  <line x1="362" y1="28" x2="362" y2="148" stroke="#5b4d7d" stroke-width="3"/>
+  <line x1="295" y1="88" x2="430" y2="88" stroke="#5b4d7d" stroke-width="3"/>
+  <!-- Curtains -->
+  <path d="M288 22 Q315 80 296 156 L284 156 L284 22 Z" fill="#c94a6a"/>
+  <path d="M437 22 Q410 80 429 156 L441 156 L441 22 Z" fill="#c94a6a"/>
+
+  <!-- Ceiling Fan -->
+  <rect x="195" y="0" width="8" height="22" fill="#5e698a"/>
+  <ellipse cx="199" cy="24" rx="14" ry="6" fill="#7d89ab"/>
+  <ellipse cx="145" cy="24" rx="44" ry="5" fill="#9aa6c7" opacity="0.85"/>
+  <ellipse cx="253" cy="24" rx="44" ry="5" fill="#9aa6c7" opacity="0.85"/>
+
+  <!-- Night Lamp -->
+  <rect x="64" y="205" width="44" height="75" rx="6" fill="#54383b"/>
+  <rect x="82" y="182" width="8" height="25" fill="#d9a441"/>
+  <polygon points="62,182 110,182 100,145 72,145" fill="#ffbe55" stroke="#fff3c4" stroke-width="2"/>
+
+  <!-- Comic Starburst -->
+  <polygon points="240,65 256,92 288,82 272,112 302,130 268,142 276,174 244,156 220,182 216,148 182,150 206,124 185,96 220,100" fill="#ff5c93" stroke="#ffc857" stroke-width="4"/>
+
+  <!-- Funny Cartoon Mosquito -->
+  <g transform="translate(238,125) rotate(-10)">
+    <!-- Wings -->
+    <ellipse cx="-18" cy="-22" rx="22" ry="10" transform="rotate(-28 -18 -22)" fill="#d6f4ff" opacity="0.8" stroke="#7ec8e3" stroke-width="2"/>
+    <ellipse cx="16" cy="-24" rx="20" ry="9" transform="rotate(25 16 -24)" fill="#d6f4ff" opacity="0.8" stroke="#7ec8e3" stroke-width="2"/>
+    <!-- Legs -->
+    <path d="M-10,18 L-24,34 L-18,44" fill="none" stroke="#1d1b2c" stroke-width="3" stroke-linecap="round"/>
+    <path d="M0,20 L-6,38 L2,46" fill="none" stroke="#1d1b2c" stroke-width="3" stroke-linecap="round"/>
+    <path d="M12,18 L24,34 L18,44" fill="none" stroke="#1d1b2c" stroke-width="3" stroke-linecap="round"/>
+    <!-- Abdomen -->
+    <ellipse cx="-18" cy="10" rx="18" ry="11" transform="rotate(18 -18 10)" fill="#ff4757" stroke="#1d1b2c" stroke-width="3"/>
+    <path d="M-24,3 Q-20,10 -24,17 M-16,1 Q-12,10 -16,19" stroke="#1d1b2c" stroke-width="2.5" fill="none"/>
+    <!-- Thorax & Head -->
+    <circle cx="8" cy="2" r="14" fill="#4b4e6d" stroke="#1d1b2c" stroke-width="3"/>
+    <!-- Proboscis -->
+    <path d="M21,4 L42,10 L21,9 Z" fill="#ffd166" stroke="#1d1b2c" stroke-width="2"/>
+    <!-- Goofy Bug Eyes -->
+    <circle cx="10" cy="-6" r="8" fill="#ffffff" stroke="#1d1b2c" stroke-width="2.5"/>
+    <circle cx="19" cy="-4" r="7" fill="#ffffff" stroke="#1d1b2c" stroke-width="2.5"/>
+    <circle cx="12" cy="-6" r="3" fill="#1d1b2c"/>
+    <circle cx="21" cy="-4" r="2.8" fill="#1d1b2c"/>
+    <!-- Cheeky Grin -->
+    <path d="M5,7 Q13,13 19,6" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+
+  <!-- Title Badge -->
+  <rect x="125" y="218" width="230" height="42" rx="21" fill="#090b14" stroke="#ffc857" stroke-width="3"/>
+  <text x="240" y="245" text-anchor="middle" font-family="system-ui,Segoe UI,Arial,sans-serif" font-weight="900" font-size="18" fill="#ffc857" letter-spacing="0.5">MOSQUITO HUNTER</text>
+</svg>
